@@ -78,7 +78,7 @@
           <label>Papel <input type="text" id="role" value="student">
             <small>Nome abreviado do papel no Moodle. «student» é o habitual.</small></label>
           <label>Separador do CSV
-            <select id="delimiter"><option value=",">Vírgula</option><option value=";">Ponto e vírgula</option></select></label>
+            <select id="delimiter"><option value=";">Ponto e vírgula</option><option value=",">Vírgula</option></select></label>
         </div>
       </details>
     </section>
@@ -97,7 +97,7 @@
       <h2>5. Importar no Moodle</h2>
       <ol>
         <li>Com uma conta de administrador, abra <b>Administração do site › Utilizadores › Contas › Carregar utilizadores</b>.</li>
-        <li>Carregue o CSV, com codificação <b>UTF-8</b> e separador <b id="delimName">vírgula</b>.</li>
+        <li>Carregue o CSV, com codificação <b>UTF-8</b> e separador <b id="delimName">ponto e vírgula</b>. Se o Moodle disser que não há campos ou colunas suficientes, o separador escolhido não é este.</li>
         <li>Em «Tipo de carregamento», escolha <b>Adicionar novos e atualizar utilizadores existentes</b>, para inscrever também quem já tem conta.</li>
         <li>Em «Detalhes do utilizador existente», escolha <b>Sem alterações</b>, para não mexer nos dados dessas contas.</li>
         <li id="pwStep"></li>
