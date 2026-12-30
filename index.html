@@ -6,7 +6,7 @@
 <!-- Impede a página de enviar dados para qualquer servidor. -->
 <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
 <title>Excel → Moodle</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <main>
@@ -109,15 +109,21 @@
     <section>
       <h2>6. Avisar os formandos por email (YAMM)</h2>
       <p>Descarregue a lista para enviar emails personalizados com o Yet Another Mail Merge. Inclui as mesmas pessoas do CSV.</p>
-      <label id="mailPasswordWrap" class="check" hidden>
-        <input type="checkbox" id="mailPassword">
-        <span>Incluir a palavra-passe inicial
-          <small>Quem já tinha conta mantém a palavra-passe antiga. Diga-o no email, ou retire essas pessoas da lista.</small></span>
-      </label>
+      <div class="grid">
+        <label id="courseNameWrap">Nome do curso no email
+          <input type="text" id="courseName" autocomplete="off">
+          <small>Nome completo, para os formandos lerem. Se ficar vazio, usa o nome abreviado.</small>
+        </label>
+        <label>Link
+          <input type="url" id="link" autocomplete="off" placeholder="https://">
+          <small>Endereço do Moodle ou da disciplina, igual para todos.</small>
+        </label>
+      </div>
+      <p id="mailNote"></p>
       <button type="button" id="downloadMail" class="primary">Descarregar lista para o YAMM</button>
       <ol class="after">
         <li>Carregue o ficheiro no Google Drive, abra-o com o Google Sheets e escolha <b>Ficheiro › Guardar como Google Sheets</b>.</li>
-        <li>No Gmail, crie um rascunho com os marcadores que quiser: <span id="markers"></span>.</li>
+        <li>No Gmail, crie um rascunho com os marcadores que quiser: {{name}}, {{email}}, {{coursename}}, {{username}}, {{password}}, {{link}}.</li>
         <li>No Google Sheets, abra <b>Extensões › Yet Another Mail Merge</b>, inicie o envio e escolha o rascunho.</li>
         <li>Envie primeiro um email de teste para si.</li>
       </ol>
@@ -126,7 +132,7 @@
   </div>
 </main>
 <script src="vendor/xlsx.full.min.js"></script>
-<script src="logic.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="logic.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

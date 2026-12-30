@@ -39,9 +39,11 @@ test('exige disciplina; aspas, grupo e palavra-passe no CSV', () => {
   assert.equal(csv.split('\r\n')[1], 'a@x.pt;Ana;Sá;a@x.pt;"Xy;1";PT01;student;"T1, ""noite"""');
 });
 
-test('lista para o YAMM: password só quando pedida', () => {
-  const rows = [['Nome', 'Email'], ['Ana Sá', 'a@x.pt']];
+test('lista para o YAMM com os campos da APP', () => {
+  const rows = [['Nome', 'Email'], ['Ana Maria Sá', 'a@x.pt']];
   const p = M.convert(rows, 0, M.guessMapping(rows[0]), opts);
-  assert.deepEqual(M.toMailRows(p, {}), [['Nome', 'Apelido', 'Email', 'Utilizador', 'Disciplina'], ['Ana', 'Sá', 'a@x.pt', 'a@x.pt', 'PT01']]);
-  assert.deepEqual(M.toMailRows(p, { password: 'X1' }).map((r) => r.at(-1)), ['Password', 'X1']);
+  assert.deepEqual(M.toMailRows(p, { courseName: 'Escrita Criativa', password: 'X1', link: 'https://m.pt' }), [
+    ['name', 'email', 'coursename', 'username', 'password', 'link'],
+    ['Ana Maria Sá', 'a@x.pt', 'Escrita Criativa', 'a@x.pt', 'X1', 'https://m.pt']]);
+  assert.deepEqual(M.toMailRows(p, {})[1], ['Ana Maria Sá', 'a@x.pt', 'PT01', 'a@x.pt', '', '']);
 });

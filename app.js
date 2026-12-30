@@ -88,13 +88,17 @@
   const typed = (k) => (map[k] >= 0 ? '' : $(k).value.trim());
 
   const ready = () => people.filter((p) => !p.errors.length);
-  const mailPassword = () => ($('passwordMode').value === 'fixed' && $('mailPassword').checked ? $('password').value.trim() : '');
-  const mailRows = () => M.toMailRows(ready(), { password: mailPassword() });
+  const mailRows = () => M.toMailRows(ready(), {
+    // Com a disciplina numa coluna pode haver várias: usa-se o nome de cada linha.
+    courseName: map.course >= 0 ? '' : $('courseName').value,
+    link: $('link').value,
+    password: $('passwordMode').value === 'fixed' ? $('password').value.trim() : '',
+  });
   const fileBase = () => (typed('course') || 'formandos').replace(/[^\p{L}\p{N}._-]+/gu, '_');
 
   function saveSheet(data, sheetName, fileName) {
     const ws = XLSX.utils.aoa_to_sheet(data);
-    ws['!cols'] = data[0].map((h) => ({ wch: h === 'Email' || h === 'Utilizador' ? 32 : 20 }));
+    ws['!cols'] = data[0].map((h) => ({ wch: /^(email|username|link)$/i.test(h) ? 32 : 20 }));
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, sheetName);
     save(new Blob([XLSX.write(wb, { type: 'array', bookType: 'xlsx' })]), fileName);
@@ -107,7 +111,6 @@
     $('pwStep').textContent = fixed
       ? 'Em «Palavra-passe do novo utilizador», escolha a opção que a lê do ficheiro, e em «Forçar alteração da palavra-passe» escolha «Todos».'
       : 'Em «Palavra-passe do novo utilizador», escolha a opção que a cria e envia por email.';
-    $('mailPasswordWrap').hidden = !fixed;
     if (!workbook) return;
 
     $('courseWrap').hidden = map.course >= 0;
@@ -135,8 +138,15 @@
     if (noPassword) msg += ' Falta indicar a palavra-passe inicial.';
     $('summary').textContent = people.length ? msg : 'Não há formandos abaixo da linha dos cabeçalhos.';
     $('download').disabled = !ok || noPassword;
-    $('downloadMail').disabled = !ok || (mailPassword() === '' && fixed && $('mailPassword').checked);
-    $('markers').textContent = mailRows()[0].map((h) => `{{${h}}}`).join(', ');
+    const link = $('link').value.trim();
+    const badLink = link !== '' && !/^https?:\/\/[^\s]+$/i.test(link);
+    $('courseNameWrap').hidden = map.course >= 0;
+    $('mailNote').textContent = [
+      badLink ? 'O link tem de começar por https:// e não pode ter espaços.' : !link && 'Falta o link: a coluna «link» fica vazia.',
+      fixed ? 'A lista inclui a palavra-passe inicial. Quem já tinha conta mantém a antiga: diga-o no email ou retire essas pessoas.'
+        : 'A coluna «password» fica vazia, porque é o Moodle que gera as palavras-passe. Para a preencher, escolha «Igual para todos» no passo 3.',
+    ].filter(Boolean).join(' ');
+    $('downloadMail').disabled = !ok || noPassword || badLink;
   }
 
   $('file').addEventListener('change', (e) => { openFile(e.target.files[0]); e.target.value = ''; });
@@ -148,7 +158,7 @@
   $('sheet').addEventListener('change', loadSheet);
   $('headerRow').addEventListener('change', loadHeaders);
   ['course', 'group'].forEach((k) => $('map-' + k).addEventListener('change', (e) => { map[k] = Number(e.target.value); render(); }));
-  ['course', 'group', 'usernameMode', 'passwordMode', 'password', 'role', 'delimiter', 'mailPassword'].forEach((id) => $(id).addEventListener('input', render));
+  ['course', 'group', 'usernameMode', 'passwordMode', 'password', 'role', 'delimiter', 'courseName', 'link'].forEach((id) => $(id).addEventListener('input', render));
 
   $('download').addEventListener('click', () => {
     const csv = M.toCSV(ready(), {
