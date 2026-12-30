@@ -63,12 +63,20 @@
   function loadHeaders() {
     const headers = rows[headerIndex()] || [];
     map = M.guessMapping(headers);
-    $('mapping').replaceChildren(...M.FIELDS.map((f) => {
+    const options = () => headers.map((h, i) => new Option(`${XLSX.utils.encode_col(i)}: ${String(h).trim() || '(sem título)'}`, i));
+    // Disciplina e grupo ficam no passo 3: escrevem-se uma vez ou vêm de uma coluna.
+    ['course', 'group'].forEach((k) => {
+      const select = $('map-' + k);
+      const cols = options();
+      cols.forEach((o) => { o.text = 'Coluna ' + o.text; });
+      select.replaceChildren(new Option(k === 'course' ? 'A mesma para todos' : 'O mesmo para todos', -1), ...cols);
+      select.value = map[k];
+    });
+    $('mapping').replaceChildren(...M.FIELDS.filter((f) => f.key !== 'course' && f.key !== 'group').map((f) => {
       const label = document.createElement('label');
       const select = document.createElement('select');
       select.id = 'map-' + f.key;
-      select.append(new Option('(não existe)', -1));
-      headers.forEach((h, i) => select.append(new Option(`${XLSX.utils.encode_col(i)}: ${String(h).trim() || '(sem título)'}`, i)));
+      select.append(new Option('(não existe)', -1), ...options());
       select.value = map[f.key];
       select.addEventListener('change', () => { map[f.key] = Number(select.value); render(); });
       label.append(f.label, select);
@@ -76,6 +84,8 @@
     }));
     render();
   }
+
+  const typed = (k) => (map[k] >= 0 ? '' : $(k).value.trim());
 
   function render() {
     const fixed = $('passwordMode').value === 'fixed';
@@ -86,8 +96,10 @@
       : 'Em «Palavra-passe do novo utilizador», escolha a opção que a cria e envia por email.';
     if (!workbook) return;
 
+    $('courseWrap').hidden = map.course >= 0;
+    $('groupWrap').hidden = map.group >= 0;
     people = M.convert(rows, headerIndex(), map, {
-      course: $('course').value, group: $('group').value, usernameMode: $('usernameMode').value,
+      course: typed('course'), group: typed('group'), usernameMode: $('usernameMode').value,
     });
     $('preview').replaceChildren(...people.map((p) => {
       const tr = document.createElement('tr');
@@ -119,6 +131,7 @@
   }));
   $('sheet').addEventListener('change', loadSheet);
   $('headerRow').addEventListener('change', loadHeaders);
+  ['course', 'group'].forEach((k) => $('map-' + k).addEventListener('change', (e) => { map[k] = Number(e.target.value); render(); }));
   ['course', 'group', 'usernameMode', 'passwordMode', 'password', 'role', 'delimiter'].forEach((id) => $(id).addEventListener('input', render));
 
   $('download').addEventListener('click', () => {
@@ -126,7 +139,7 @@
       role: $('role').value.trim(), delimiter: $('delimiter').value,
       password: $('passwordMode').value === 'fixed' ? $('password').value.trim() : '',
     });
-    const name = ($('course').value.trim() || 'formandos').replace(/[^\p{L}\p{N}._-]+/gu, '_');
+    const name = (typed('course') || 'formandos').replace(/[^\p{L}\p{N}._-]+/gu, '_');
     save(new Blob([csv], { type: 'text/csv;charset=utf-8' }), `moodle_${name}.csv`);
   });
 

@@ -6,7 +6,7 @@
 <!-- Impede a página de enviar dados para qualquer servidor. -->
 <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
 <title>Excel → Moodle</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <main>
@@ -40,14 +40,20 @@
     <section>
       <h2>3. Inscrição</h2>
       <div class="grid">
-        <label>Nome abreviado da disciplina
-          <input type="text" id="course" autocomplete="off">
-          <small>Tal como está nas configurações da disciplina no Moodle. Não é o nome completo.</small>
-        </label>
-        <label>Grupo (opcional)
-          <input type="text" id="group" autocomplete="off">
-          <small>Se não existir, o Moodle cria-o.</small>
-        </label>
+        <div>
+          <label>Disciplina <select id="map-course"></select></label>
+          <label id="courseWrap">Nome abreviado da disciplina
+            <input type="text" id="course" autocomplete="off" placeholder="Escreva aqui">
+            <small>Tal como está nas configurações da disciplina no Moodle. Não é o nome completo.</small>
+          </label>
+        </div>
+        <div>
+          <label>Grupo (opcional) <select id="map-group"></select></label>
+          <label id="groupWrap">Nome do grupo
+            <input type="text" id="group" autocomplete="off" placeholder="Deixe vazio se não usar grupos">
+            <small>Se não existir, o Moodle cria-o.</small>
+          </label>
+        </div>
         <label>Nome de utilizador
           <select id="usernameMode">
             <option value="email">Igual ao email</option>
@@ -102,7 +108,7 @@
   </div>
 </main>
 <script src="vendor/xlsx.full.min.js"></script>
-<script src="logic.js"></script>
-<script src="app.js"></script>
+<script src="logic.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

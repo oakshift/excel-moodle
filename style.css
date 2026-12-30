@@ -9,7 +9,9 @@ header p { max-width: 65ch; margin: 0 0 24px; color: var(--muted); }
 section { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin-bottom: 16px; }
 section > p { margin: 0 0 12px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 16px; }
-.grid label { font-weight: 600; font-size: .92rem; }
+.grid label { display: block; font-weight: 600; font-size: .92rem; }
+.grid label + label { margin-top: 12px; }
+.grid > label + label { margin-top: 0; }
 small { display: block; margin-top: 4px; font-weight: 400; color: var(--muted); }
 .grid input, .grid select { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; font: inherit; font-weight: 400; color: inherit; background: #fff; border: 1px solid #82909a; border-radius: 6px; }
 :focus-visible, .drop:focus-within { outline: 3px solid #69b3d0; outline-offset: 2px; }
