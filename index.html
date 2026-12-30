@@ -6,7 +6,7 @@
 <!-- Impede a página de enviar dados para qualquer servidor. -->
 <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
 <title>Excel → Moodle</title>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <main>
@@ -89,12 +89,14 @@
 
     <section>
       <h2>5. Importar no Moodle</h2>
+      <p class="notice"><strong>Não se esqueça:</strong> em cada importação, escolha <b>«Todos»</b> em <b>«Forçar alteração da palavra-passe»</b>. O Moodle não guarda esta escolha. Sem ela, os formandos podem continuar a usar a palavra-passe comum.</p>
       <ol>
         <li>Com uma conta de administrador, abra <b>Administração do site › Utilizadores › Contas › Carregar utilizadores</b>.</li>
         <li>Carregue o CSV, com codificação <b>UTF-8</b> e separador <b id="delimName">ponto e vírgula</b>. Se o Moodle disser que não há campos ou colunas suficientes, o separador escolhido não é este.</li>
         <li>Em «Tipo de carregamento», escolha <b>Adicionar novos e atualizar utilizadores existentes</b>, para inscrever também quem já tem conta.</li>
         <li>Em «Detalhes do utilizador existente», escolha <b>Sem alterações</b>, para não mexer nos dados dessas contas.</li>
-        <li>Em «Palavra-passe do novo utilizador», escolha a opção que a lê do ficheiro, e em «Forçar alteração da palavra-passe» escolha <b>Todos</b>.</li>
+        <li>Em «Palavra-passe do novo utilizador», escolha a opção que a lê do ficheiro.</li>
+        <li>Em «Forçar alteração da palavra-passe», escolha <b>Todos</b>.</li>
         <li>Verifique a pré-visualização e confirme.</li>
       </ol>
       <p>Os nomes das opções podem variar um pouco com a versão do Moodle. Na primeira vez, experimente com uma ou duas pessoas. A disciplina tem de existir e ter ativo o método de inscrição manual.</p>
