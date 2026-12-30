@@ -6,7 +6,7 @@
 <!-- Impede a página de enviar dados para qualquer servidor. -->
 <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
 <title>Excel → Moodle</title>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <main>
@@ -61,15 +61,9 @@
           </select>
           <small>Usado quando o Excel não traz essa coluna.</small>
         </label>
-        <label>Palavra-passe das contas novas
-          <select id="passwordMode">
-            <option value="">O Moodle gera e envia por email</option>
-            <option value="fixed">Igual para todos</option>
-          </select>
-        </label>
-        <label id="passwordWrap" hidden>Palavra-passe inicial
+        <label>Palavra-passe inicial
           <input type="text" id="password" autocomplete="off">
-          <small>Tem de cumprir as regras do vosso Moodle.</small>
+          <small>Igual para todas as contas novas. Tem de cumprir as regras do vosso Moodle.</small>
         </label>
       </div>
       <details>
@@ -100,7 +94,7 @@
         <li>Carregue o CSV, com codificação <b>UTF-8</b> e separador <b id="delimName">ponto e vírgula</b>. Se o Moodle disser que não há campos ou colunas suficientes, o separador escolhido não é este.</li>
         <li>Em «Tipo de carregamento», escolha <b>Adicionar novos e atualizar utilizadores existentes</b>, para inscrever também quem já tem conta.</li>
         <li>Em «Detalhes do utilizador existente», escolha <b>Sem alterações</b>, para não mexer nos dados dessas contas.</li>
-        <li id="pwStep"></li>
+        <li>Em «Palavra-passe do novo utilizador», escolha a opção que a lê do ficheiro, e em «Forçar alteração da palavra-passe» escolha <b>Todos</b>.</li>
         <li>Verifique a pré-visualização e confirme.</li>
       </ol>
       <p>Os nomes das opções podem variar um pouco com a versão do Moodle. Na primeira vez, experimente com uma ou duas pessoas. A disciplina tem de existir e ter ativo o método de inscrição manual.</p>
@@ -119,7 +113,8 @@
           <small>Endereço do Moodle ou da disciplina, igual para todos.</small>
         </label>
       </div>
-      <p id="mailNote"></p>
+      <p id="mailNote" class="error" hidden></p>
+      <p>A lista inclui a palavra-passe inicial. Quem já tinha conta mantém a antiga: diga-o no email ou retire essas pessoas.</p>
       <button type="button" id="downloadMail" class="primary">Descarregar lista para o YAMM</button>
       <ol class="after">
         <li>Carregue o ficheiro no Google Drive, abra-o com o Google Sheets e escolha <b>Ficheiro › Guardar como Google Sheets</b>.</li>
@@ -132,7 +127,7 @@
   </div>
 </main>
 <script src="vendor/xlsx.full.min.js"></script>
-<script src="logic.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="logic.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

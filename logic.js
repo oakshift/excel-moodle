@@ -116,10 +116,9 @@
     const cols = [
       ['username', (p) => p.username], ['firstname', (p) => p.firstname],
       ['lastname', (p) => p.lastname], ['email', (p) => p.email],
+      ['password', () => opts.password],
+      ['course1', (p) => p.course], ['role1', () => opts.role || 'student'],
     ];
-    // Sem coluna "password", o Moodle gera uma e envia-a por email.
-    if (opts.password) cols.push(['password', () => opts.password]);
-    cols.push(['course1', (p) => p.course], ['role1', () => opts.role || 'student']);
     if (people.some((p) => p.group)) cols.push(['group1', (p) => p.group]);
     return [cols.map((c) => c[0]), ...people.map((p) => cols.map((c) => q(c[1](p))))]
       .map((r) => r.join(d)).join('\r\n') + '\r\n';
@@ -131,7 +130,7 @@
       ['name', 'email', 'coursename', 'username', 'password', 'link'],
       ...people.map((p) => [
         `${p.firstname} ${p.lastname}`, p.email, clean(opts.courseName) || p.course,
-        p.username, opts.password || '', clean(opts.link),
+        p.username, opts.password, clean(opts.link),
       ]),
     ];
   }

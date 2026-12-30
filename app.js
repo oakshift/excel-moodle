@@ -92,7 +92,7 @@
     // Com a disciplina numa coluna pode haver várias: usa-se o nome de cada linha.
     courseName: map.course >= 0 ? '' : $('courseName').value,
     link: $('link').value,
-    password: $('passwordMode').value === 'fixed' ? $('password').value.trim() : '',
+    password: $('password').value.trim(),
   });
   const fileBase = () => (typed('course') || 'formandos').replace(/[^\p{L}\p{N}._-]+/gu, '_');
 
@@ -105,12 +105,7 @@
   }
 
   function render() {
-    const fixed = $('passwordMode').value === 'fixed';
-    $('passwordWrap').hidden = !fixed;
     $('delimName').textContent = $('delimiter').value === ';' ? 'ponto e vírgula' : 'vírgula';
-    $('pwStep').textContent = fixed
-      ? 'Em «Palavra-passe do novo utilizador», escolha a opção que a lê do ficheiro, e em «Forçar alteração da palavra-passe» escolha «Todos».'
-      : 'Em «Palavra-passe do novo utilizador», escolha a opção que a cria e envia por email.';
     if (!workbook) return;
 
     $('courseWrap').hidden = map.course >= 0;
@@ -132,7 +127,7 @@
 
     const ok = people.filter((p) => !p.errors.length).length;
     const bad = people.length - ok;
-    const noPassword = fixed && !$('password').value.trim();
+    const noPassword = !$('password').value.trim();
     let msg = `${ok} ${ok === 1 ? 'formando pronto' : 'formandos prontos'}.`;
     if (bad) msg += ` ${bad} com problemas: ${bad === 1 ? 'não entra' : 'não entram'} no CSV. Corrija no Excel e volte a escolher o ficheiro, ou ajuste as opções acima.`;
     if (noPassword) msg += ' Falta indicar a palavra-passe inicial.';
@@ -141,11 +136,9 @@
     const link = $('link').value.trim();
     const badLink = link !== '' && !/^https?:\/\/[^\s]+$/i.test(link);
     $('courseNameWrap').hidden = map.course >= 0;
-    $('mailNote').textContent = [
-      badLink ? 'O link tem de começar por https:// e não pode ter espaços.' : !link && 'Falta o link: a coluna «link» fica vazia.',
-      fixed ? 'A lista inclui a palavra-passe inicial. Quem já tinha conta mantém a antiga: diga-o no email ou retire essas pessoas.'
-        : 'A coluna «password» fica vazia, porque é o Moodle que gera as palavras-passe. Para a preencher, escolha «Igual para todos» no passo 3.',
-    ].filter(Boolean).join(' ');
+    $('mailNote').textContent = badLink ? 'O link tem de começar por https:// e não pode ter espaços.'
+      : !link ? 'Falta o link da disciplina: a coluna «link» fica vazia.' : '';
+    $('mailNote').hidden = !$('mailNote').textContent;
     $('downloadMail').disabled = !ok || noPassword || badLink;
   }
 
@@ -158,12 +151,12 @@
   $('sheet').addEventListener('change', loadSheet);
   $('headerRow').addEventListener('change', loadHeaders);
   ['course', 'group'].forEach((k) => $('map-' + k).addEventListener('change', (e) => { map[k] = Number(e.target.value); render(); }));
-  ['course', 'group', 'usernameMode', 'passwordMode', 'password', 'role', 'delimiter', 'courseName', 'link'].forEach((id) => $(id).addEventListener('input', render));
+  ['course', 'group', 'usernameMode', 'password', 'role', 'delimiter', 'courseName', 'link'].forEach((id) => $(id).addEventListener('input', render));
 
   $('download').addEventListener('click', () => {
     const csv = M.toCSV(ready(), {
       role: $('role').value.trim(), delimiter: $('delimiter').value,
-      password: $('passwordMode').value === 'fixed' ? $('password').value.trim() : '',
+      password: $('password').value.trim(),
     });
     save(new Blob([csv], { type: 'text/csv;charset=utf-8' }), `moodle_${fileBase()}.csv`);
   });
