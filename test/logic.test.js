@@ -38,3 +38,10 @@ test('exige disciplina; aspas, grupo e palavra-passe no CSV', () => {
   const csv = M.toCSV(M.convert(rows, 0, m, opts), { password: 'Xy;1', delimiter: ';' });
   assert.equal(csv.split('\r\n')[1], 'a@x.pt;Ana;Sá;a@x.pt;"Xy;1";PT01;student;"T1, ""noite"""');
 });
+
+test('lista para o YAMM: password só quando pedida', () => {
+  const rows = [['Nome', 'Email'], ['Ana Sá', 'a@x.pt']];
+  const p = M.convert(rows, 0, M.guessMapping(rows[0]), opts);
+  assert.deepEqual(M.toMailRows(p, {}), [['Nome', 'Apelido', 'Email', 'Utilizador', 'Disciplina'], ['Ana', 'Sá', 'a@x.pt', 'a@x.pt', 'PT01']]);
+  assert.deepEqual(M.toMailRows(p, { password: 'X1' }).map((r) => r.at(-1)), ['Password', 'X1']);
+});

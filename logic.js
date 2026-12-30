@@ -125,7 +125,19 @@
       .map((r) => r.join(d)).join('\r\n') + '\r\n';
   }
 
-  const api = { FIELDS, detectHeaderRow, guessMapping, splitName, makeUsername, convert, toCSV };
+  // Lista para o YAMM (Google Sheets). Cabeçalhos sem acentos, porque servem de
+  // marcadores no rascunho do Gmail: {{Nome}}, {{Email}}...
+  function toMailRows(people, opts) {
+    const cols = [
+      ['Nome', (p) => p.firstname], ['Apelido', (p) => p.lastname], ['Email', (p) => p.email],
+      ['Utilizador', (p) => p.username], ['Disciplina', (p) => p.course],
+    ];
+    if (people.some((p) => p.group)) cols.push(['Grupo', (p) => p.group]);
+    if (opts.password) cols.push(['Password', () => opts.password]);
+    return [cols.map((c) => c[0]), ...people.map((p) => cols.map((c) => c[1](p)))];
+  }
+
+  const api = { FIELDS, detectHeaderRow, guessMapping, splitName, makeUsername, convert, toCSV, toMailRows };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MoodleCSV = api;
 })(typeof self !== 'undefined' ? self : this);

@@ -1,6 +1,6 @@
 # Excel → Moodle
 
-Página web que converte uma lista de formandos em Excel no CSV aceite por **Carregar utilizadores** do Moodle, criando as contas e inscrevendo-as numa disciplina.
+Página web que converte uma lista de formandos em Excel no CSV aceite por **Carregar utilizadores** do Moodle, criando as contas e inscrevendo-as numa disciplina. Gera também a lista para enviar emails com o YAMM (Yet Another Mail Merge).
 
 ## Usar
 

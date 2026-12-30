@@ -6,7 +6,7 @@
 <!-- Impede a página de enviar dados para qualquer servidor. -->
 <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
 <title>Excel → Moodle</title>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main>
@@ -105,10 +105,28 @@
       </ol>
       <p>Os nomes das opções podem variar um pouco com a versão do Moodle. Na primeira vez, experimente com uma ou duas pessoas. A disciplina tem de existir e ter ativo o método de inscrição manual.</p>
     </section>
+
+    <section>
+      <h2>6. Avisar os formandos por email (YAMM)</h2>
+      <p>Descarregue a lista para enviar emails personalizados com o Yet Another Mail Merge. Inclui as mesmas pessoas do CSV.</p>
+      <label id="mailPasswordWrap" class="check" hidden>
+        <input type="checkbox" id="mailPassword">
+        <span>Incluir a palavra-passe inicial
+          <small>Quem já tinha conta mantém a palavra-passe antiga. Diga-o no email, ou retire essas pessoas da lista.</small></span>
+      </label>
+      <button type="button" id="downloadMail" class="primary">Descarregar lista para o YAMM</button>
+      <ol class="after">
+        <li>Carregue o ficheiro no Google Drive, abra-o com o Google Sheets e escolha <b>Ficheiro › Guardar como Google Sheets</b>.</li>
+        <li>No Gmail, crie um rascunho com os marcadores que quiser: <span id="markers"></span>.</li>
+        <li>No Google Sheets, abra <b>Extensões › Yet Another Mail Merge</b>, inicie o envio e escolha o rascunho.</li>
+        <li>Envie primeiro um email de teste para si.</li>
+      </ol>
+      <p>O plano gratuito do YAMM tem um limite diário de destinatários (20 por dia, em dezembro de 2026). Envie os emails só depois de importar o CSV no Moodle.</p>
+    </section>
   </div>
 </main>
 <script src="vendor/xlsx.full.min.js"></script>
-<script src="logic.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="logic.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
